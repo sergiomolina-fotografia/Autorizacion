@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183d35">
+<title>Autorización fotográfica | Sergio Molina</title>
+<style>
+:root{--green:#183d35;--green2:#24594d;--ink:#202a27;--muted:#687570;--line:#dce5e0;--paper:#fff;--bg:#f2f5f3;--gold:#d6b66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#183d35,#285d50);color:white;padding:34px 18px 28px}
+.hero{max-width:760px;margin:auto}.brand{font-size:13px;letter-spacing:.16em;font-weight:800;color:#d9e7df}.eyebrow{color:#d9e7df;font-size:13px;margin:25px 0 5px}.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 10px}.hero p{margin:0;color:#e5eee9}.tag{display:inline-block;margin-top:18px;padding:6px 11px;border:1px solid #719287;border-radius:99px;font-size:12px}
+main{max-width:760px;margin:24px auto;padding:0 14px 48px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 4px 18px #173d3508}
+h2{font-size:19px;margin:0 0 12px;color:var(--green)}h3{font-size:16px;margin:0 0 8px}.intro p{margin:8px 0;color:#43504a}.note{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#394640}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7d0;border-radius:10px;background:white;font:inherit;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #8eb5a5;border-color:var(--green2)}input[type=file]{padding:9px;font-size:13px}small{font-size:12px;color:var(--muted)}
+.consent{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #edf1ee}.consent:last-child{border:0}.consent input{width:19px;height:19px;flex:0 0 auto;margin-top:2px}.consent label{font-weight:500;font-size:14px}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.choice label{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:600}
+#signatureWrap{border:1px dashed #9aaba2;border-radius:12px;overflow:hidden;background:#fbfcfb}canvas{display:block;width:100%;height:180px;touch-action:none}.sigtools{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#f5f8f6}.sigtools button{border:0;background:transparent;color:var(--green2);font-weight:700;padding:6px}
+button.submit{width:100%;background:var(--green);color:white;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:800;margin-top:18px;cursor:pointer}button.submit:disabled{opacity:.55;cursor:wait}
+.status{display:none;margin-top:14px;padding:13px;border-radius:10px;font-size:14px}.status.ok{display:block;background:#e8f4ec;color:#205b35}.status.err{display:block;background:#fff0ed;color:#9b3023}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 24px}.required{color:#a13b2c}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel,.intro{padding:18px}.hero{padding:0 4px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+  <div class="brand">SM · FOTOGRAFÍA PROFESIONAL</div>
+  <div class="eyebrow">COLEGIO N.º 4152 · DR. ABEL ALBINO</div>
+  <h1>Acto de Colación</h1>
+  <p>5.º año · Promoción 2026</p>
+  <span class="tag">17 de diciembre · Auditorio Julio Leparq</span>
+</div></header>
+<main>
+  <section class="intro">
+    <h2>Autorización de registro fotográfico</h2>
+    <p>Estimadas familias: este formulario permite registrar la autorización para la toma de fotografías durante el acto de colación y, de manera separada, decidir si las imágenes del alumno pueden incorporarse a una galería web privada para su visualización y selección.</p>
+    <p>La visualización y selección no obliga a comprar fotografías. La autorización para la galería privada es opcional y puede no otorgarse.</p>
+    <p class="note">Completá los datos del adulto responsable y del alumno. Al finalizar, firmá en pantalla o adjuntá una autorización manuscrita fotografiada o escaneada.</p>
+  </section>
+
+  <form id="form">
+    <section class="panel">
+      <h2>1. Datos del padre, madre o tutor</h2>
+      <div class="grid">
+        <div class="field"><label for="adultName">Nombre y apellido <span class="required">*</span></label><input id="adultName" name="adultName" required autocomplete="name"></div>
+        <div class="field"><label for="adultDni">DNI <span class="required">*</span></label><input id="adultDni" name="adultDni" required inputmode="numeric"></div>
+        <div class="field"><label for="relation">Vínculo con el alumno <span class="required">*</span></label><select id="relation" name="relation" required><option value="">Seleccionar</option><option>Madre</option><option>Padre</option><option>Tutor/a legal</option><option>Otro representante legal</option></select></div>
+        <div class="field"><label for="phone">Teléfono / WhatsApp <span class="required">*</span></label><input id="phone" name="phone" required type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Datos del alumno/a</h2>
+      <div class="grid">
+        <div class="field full"><label for="studentName">Nombre y apellido <span class="required">*</span></label><input id="studentName" name="studentName" required></div>
+        <div class="field"><label for="school">Institución</label><input id="school" name="school" value="Colegio N.º 4152 – Dr. Abel Albino" readonly></div>
+        <div class="field"><label for="yearDivision">Año y división <span class="required">*</span></label><input id="yearDivision" name="yearDivision" required placeholder="Ej.: 5.º 1.ª"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Consentimientos</h2>
+      <p class="note">Leé cada autorización por separado. Las opciones no están marcadas de antemano.</p>
+      <div class="consent">
+        <input type="checkbox" id="capture" name="capture" required>
+        <label for="capture"><strong>Autorización para la toma de fotografías.</strong> En mi carácter de representante legal, autorizo a Sergio Ricardo Molina a fotografiar al alumno durante el acto de colación del 17/12/2026, exclusivamente para realizar el registro fotográfico de la ceremonia. <span class="required">*</span></label>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="gallery" name="gallery">
+        <label for="gallery"><strong>Autorización para galería web privada.</strong> Autorizo que las fotografías en las que aparezca el alumno se incorporen a una galería de acceso restringido, destinada a que las familias puedan visualizarlas y seleccionar imágenes digitales o impresas. Comprendo que esta autorización es opcional y que no implica obligación de compra.</label>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="individual" name="individual">
+        <label for="individual"><strong>Retratos individuales.</strong> Autorizo la realización y exhibición en esa galería privada de fotografías individuales del alumno, además de las tomas generales y grupales del acto.</label>
+      </div>
+      <p class="note">No se utilizarán estas imágenes para publicidad, redes sociales abiertas ni otros fines distintos de los aquí descriptos sin solicitar una autorización adicional. Si no se autoriza la galería privada, se deberá coordinar previamente con el fotógrafo para respetar esa decisión durante la cobertura.</p>
+    </section>
+
+    <section class="panel">
+      <h2>4. Firma del responsable</h2>
+      <div class="choice">
+        <label><input type="radio" name="signatureMode" value="pantalla" checked> Firmar en pantalla</label>
+        <label><input type="radio" name="signatureMode" value="archivo"> Adjuntar firma manuscrita</label>
+      </div>
+      <div id="screenSign">
+        <p class="note">Firmá dentro del recuadro usando el dedo, el lápiz o el mouse.</p>
+        <div id="signatureWrap"><canvas id="signature" aria-label="Área para firma"></canvas><div class="sigtools"><small>Firma del padre, madre o tutor</small><button type="button" id="clearSig">Borrar firma</button></div></div>
+      </div>
+      <div id="fileSign" hidden>
+        <div class="field"><label for="signedFile">Adjuntar autorización firmada (JPG, PNG o PDF) <span class="required">*</span></label><input type="file" id="signedFile" accept="image/jpeg,image/png,application/pdf"><small>Recomendado: fotografía nítida de la hoja completa. Máximo 6 MB.</small></div>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="truth" required>
+        <label for="truth">Declaro que los datos son correctos, que cuento con facultades para otorgar esta autorización y que he leído la información sobre el uso de las imágenes y el tratamiento de mis datos. <span class="required">*</span></label>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="privacy">Información sobre privacidad</label>
+        <p class="note">Los datos se utilizarán únicamente para documentar y gestionar esta autorización, contactar al adulto responsable y organizar la entrega de las fotografías solicitadas. El responsable de su tratamiento es Sergio Ricardo Molina. El acceso quedará limitado a la gestión de este trabajo. Podés solicitar acceso, rectificación o supresión de los datos mediante el contacto que se informe a las familias. Las imágenes de menores no se publicarán en redes abiertas ni se destinarán a publicidad mediante este consentimiento.</p>
+      </div>
+      <div class="field"><label for="extra">Observaciones (opcional)</label><textarea id="extra" name="extra" rows="3" placeholder="Aclaraciones que consideres necesarias"></textarea></div>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="submit" id="send" type="submit">Enviar autorización</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </form>
+  <footer>Sergio Ricardo Molina · Fotógrafo profesional<br>Acto de colación · 17 de diciembre de 2026</footer>
+</main>
+<script>
+/* Pegá aquí la URL de implementación de Google Apps Script, terminada en /exec. */
+ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1Tk7CJgdel3TieZ7GoEqAlTqlccLevNZ76K3sOV4j8zS5kIOOsvsNHTb-4_ly8C3B/exec";
+
+const form=document.getElementById('form'), canvas=document.getElementById('signature'), ctx=canvas.getContext('2d');
+let drawing=false, hasInk=false;
+function resizeCanvas(){
+  const rect=canvas.getBoundingClientRect(), ratio=Math.max(window.devicePixelRatio||1,1);
+  const old=hasInk?canvas.toDataURL():null;
+  canvas.width=rect.width*ratio; canvas.height=180*ratio;
+  ctx.setTransform(ratio,0,0,ratio,0,0); ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#183d35';
+  if(old){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,rect.width,180);img.src=old;}
+}
+function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+canvas.addEventListener('pointerdown',e=>{drawing=true;hasInk=true;canvas.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+['pointerup','pointercancel','pointerleave'].forEach(n=>canvas.addEventListener(n,()=>drawing=false));
+document.getElementById('clearSig').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);hasInk=false;};
+document.querySelectorAll('input[name="signatureMode"]').forEach(r=>r.addEventListener('change',()=>{
+ const mode=document.querySelector('input[name="signatureMode"]:checked').value;
+ document.getElementById('screenSign').hidden=mode!=='pantalla';
+ document.getElementById('fileSign').hidden=mode!=='archivo';
+}));
+window.addEventListener('resize',resizeCanvas); resizeCanvas();
+function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('status'), btn=document.getElementById('send');
+ const mode=document.querySelector('input[name="signatureMode"]:checked').value;
+ if(SCRIPT_URL.startsWith('PEGAR_')){status.className='status err';status.textContent='Falta configurar la conexión con Google Apps Script. La página todavía está en modo de prueba.';return;}
+ if(mode==='pantalla'&&!hasInk){status.className='status err';status.textContent='Por favor, realizá la firma dentro del recuadro.';return;}
+ const file=document.getElementById('signedFile').files[0];
+ if(mode==='archivo'&&!file){status.className='status err';status.textContent='Adjuntá la autorización firmada.';return;}
+ if(file&&file.size>6*1024*1024){status.className='status err';status.textContent='El archivo supera el máximo de 6 MB.';return;}
+ btn.disabled=true;btn.textContent='Enviando…';status.className='status';status.textContent='';
+ try{
+  const data={};new FormData(form).forEach((v,k)=>{if(typeof v==='string')data[k]=v;});
+  data.capture=document.getElementById('capture').checked;
+  data.gallery=document.getElementById('gallery').checked;
+  data.individual=document.getElementById('individual').checked;
+  data.truth=document.getElementById('truth').checked;
+  data.signatureMode=mode;
+  if(mode==='pantalla')data.signatureData=canvas.toDataURL('image/png');
+  if(mode==='archivo'){data.signedFileName=file.name;data.signedFileType=file.type;data.signedFileData=await fileToBase64(file);}
+  const response=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!result.ok)throw new Error(result.message||'No se pudo registrar el envío.');
+  form.reset();document.getElementById('clearSig').click();document.querySelector('input[name="signatureMode"][value="pantalla"]').checked=true;
+  document.getElementById('screenSign').hidden=false;document.getElementById('fileSign').hidden=true;
+  status.className='status ok';status.textContent='¡Autorización recibida! Guardá este mensaje como constancia. Número de registro: '+result.id;
+ }catch(err){status.className='status err';status.textContent='No pudimos completar el envío. Verificá tu conexión e intentá nuevamente. '+err.message;}
+ finally{btn.disabled=false;btn.textContent='Enviar autorización';}
+});
+</script>
+</body></html>
